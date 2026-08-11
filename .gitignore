@@ -1,0 +1,24 @@
+# Windows launcher scripts -- not part of the repo
+*.bat
+*.ps1
+*.vbs
+
+# Runtime data -- created locally, never committed
+/data/
+/Books/
+/vector_db/
+/exports/
+backend/data/
+backend/Books/
+backend/vector_db/
+backend/exports/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Editor
+.vscode/
+.idea/

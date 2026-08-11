@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mimir</title>
+    <link rel="icon" type="image/x-icon" href="/static/mimir.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="app-shell">
+        <!-- ============ Sidebar: projects + tools ============ -->
+        <aside class="sidebar">
+            <div class="brand-row">
+                <svg class="brand-mark" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="20" cy="20" r="16.5" stroke-width="1.5"/>
+                    <path d="M7 20C7 20 12.5 12.5 20 12.5C27.5 12.5 33 20 33 20C33 20 27.5 27.5 20 27.5C12.5 27.5 7 20 7 20Z" stroke-width="1.4"/>
+                    <circle class="brand-pupil" cx="20" cy="20" r="3.4"/>
+                </svg>
+                <h1 class="logo-text">MIMIR</h1>
+            </div>
+
+            <button class="btn-new-project" id="btn-new-project">
+                <svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="10" y1="4" x2="10" y2="16"/><line x1="4" y1="10" x2="16" y2="10"/></svg>
+                New project
+            </button>
+
+            <div class="sidebar-section-label">Projects</div>
+            <div class="project-list" id="project-list">
+                <p class="empty-project-list">No projects yet. Create one and upload the books you want explained.</p>
+            </div>
+
+            <nav class="sidebar-tools">
+                <button class="tool-btn" data-tool="leetcode" id="btn-tool-leetcode">
+                    <svg class="tool-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="7 5 2.5 10 7 15"/><polyline points="13 5 17.5 10 13 15"/></svg>
+                    LeetCode Solver
+                </button>
+                <button class="tool-btn" data-tool="settings" id="btn-tool-settings">
+                    <svg class="tool-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="3" y1="5" x2="17" y2="5"/><circle cx="12" cy="5" r="1.7" fill="currentColor" stroke="none"/><line x1="3" y1="10" x2="17" y2="10"/><circle cx="7" cy="10" r="1.7" fill="currentColor" stroke="none"/><line x1="3" y1="15" x2="17" y2="15"/><circle cx="14" cy="15" r="1.7" fill="currentColor" stroke="none"/></svg>
+                    Settings
+                </button>
+                <div class="status-indicator">
+                    <span class="status-dot"></span>
+                    <span id="backend-status">Connected</span>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- ============ Main viewport ============ -->
+        <main class="main-viewport">
+
+            <!-- ---- Welcome / project picker ---- -->
+            <section class="view active welcome-view" id="view-welcome">
+                <h1>Your library</h1>
+                <p class="welcome-sub">Create a project, drop in the books you're studying, and Mimir will pull out the topics, cluster them across every book, and let you ask about any of them.</p>
+                <div class="project-grid" id="welcome-project-grid">
+                    <button class="new-project-card" id="btn-new-project-card">
+                        <svg width="22" height="22" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><line x1="10" y1="4" x2="10" y2="16"/><line x1="4" y1="10" x2="16" y2="10"/></svg>
+                        New project
+                    </button>
+                </div>
+            </section>
+
+            <!-- ---- Project workspace ---- -->
+            <section class="view" id="view-project">
+                <div class="project-topbar">
+                    <div class="project-topbar-left">
+                        <h2 id="project-title">Project</h2>
+                        <span class="badge" id="project-progress-badge">0 / 0 topics</span>
+                    </div>
+                    <div class="ptab-group">
+                        <button class="ptab-btn active" data-ptab="chat">Chat</button>
+                        <button class="ptab-btn" data-ptab="introduction">Introduction</button>
+                        <button class="ptab-btn" data-ptab="files">Files</button>
+                    </div>
+                    <div class="project-topbar-actions">
+                        <a class="btn btn-sm btn-export" id="btn-export-project" style="display:none;" href="#" target="_blank">Export PDF</a>
+                    </div>
+                </div>
+
+                <!-- Chat tab -->
+                <div class="project-body active" id="pbody-chat">
+                    <div class="chat-layout">
+                        <div class="topics-rail">
+                            <div class="topics-rail-header">
+                                <h4>Topics</h4>
+                                <div class="progress-bar-container" style="margin-top:8px;">
+                                    <div class="progress-bar-fill" id="topics-progress-bar" style="width:0%"></div>
+                                </div>
+                            </div>
+                            <div class="topics-checklist" id="topics-checklist">
+                                <p class="placeholder-text">No topics indexed yet. Add books in the Files tab, then click Index.</p>
+                            </div>
+                        </div>
+                        <div class="chat-pane">
+                            <div class="chat-thread" id="chat-thread">
+                                <div class="chat-welcome" id="chat-welcome-placeholder">
+                                    <h3>Pick a topic to start</h3>
+                                    <p>Click any topic on the left and Mimir will explain it, grounded in your indexed books. Or just type a question below.</p>
+                                </div>
+                            </div>
+                            <div class="chat-composer">
+                                <div class="chat-composer-inner">
+                                    <input type="text" id="chat-input" placeholder="Ask about this project, or a follow-up on the selected topic..." />
+                                    <button class="chat-send-btn" id="btn-chat-send" title="Send">
+                                        <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="10" y1="16" x2="10" y2="4"/><polyline points="5 9 10 4 15 9"/></svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Introduction tab -->
+                <div class="project-body" id="pbody-introduction">
+                    <div class="intro-pane" id="intro-pane">
+                        <div class="intro-inner">
+                            <div class="intro-overview-card" id="intro-overview-card">
+                                <div class="intro-overview-head">
+                                    <h3>Introduction</h3>
+                                    <button class="btn btn-sm" id="btn-regenerate-intro">Regenerate</button>
+                                </div>
+                                <div class="intro-overview-text" id="intro-overview-text">
+                                    Index this project's books to generate an introduction.
+                                </div>
+                            </div>
+                            <div class="intro-path" id="intro-path"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Files tab -->
+                <div class="project-body" id="pbody-files">
+                    <div class="files-pane">
+                        <div class="files-pane-inner">
+                            <div class="dropzone" id="dropzone">
+                                <strong>Drop PDFs here or click to upload</strong>
+                                <span>Books go into this project only -- they won't mix with other projects.</span>
+                                <input type="file" id="file-input" accept="application/pdf" multiple style="display:none;">
+                            </div>
+
+                            <div class="ingest-panel">
+                                <div class="ingest-panel-row">
+                                    <div>
+                                        <strong id="ingest-status-label">Not indexed yet</strong>
+                                        <div class="section-description" style="margin:2px 0 0;">Indexing extracts topics, embeds every chunk, and clusters topics across all books in this project.</div>
+                                    </div>
+                                    <button class="btn btn-primary" id="btn-ingest-project">Index</button>
+                                </div>
+                                <div class="progress-bar-container" id="ingest-progress-container" style="display:none;">
+                                    <div class="progress-bar-fill" id="ingest-progress-bar" style="width:0%"></div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <h4 style="font-size:13px; color:var(--text-faint); text-transform:uppercase; letter-spacing:0.05em; margin-bottom:8px;">Indexed files</h4>
+                                <div class="file-list" id="project-file-list">
+                                    <p class="placeholder-text">No files indexed yet.</p>
+                                </div>
+                            </div>
+
+                            <div class="danger-zone">
+                                <h4>Danger zone</h4>
+                                <button class="btn btn-danger btn-sm" id="btn-delete-project">Delete this project</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ---- LeetCode tool ---- -->
+            <section class="view" id="view-leetcode">
+                <div class="tool-view-header"><h2>LeetCode Solver</h2></div>
+                <div class="tool-view-body">
+                    <div class="leetcode-grid">
+                        <div class="card leetcode-input-card">
+                            <h3>Problem statement</h3>
+                            <textarea class="code-textarea" id="leetcode-problem-input" placeholder="Paste the problem statement here (e.g., Two Sum: Given an array of integers...)..."></textarea>
+                            <div class="leetcode-actions">
+                                <span class="status-msg" id="leetcode-status-msg"></span>
+                                <button class="btn btn-primary" id="btn-leetcode-solve">Solve & Teach</button>
+                            </div>
+                        </div>
+                        <div class="card leetcode-explanation-card">
+                            <div class="explanation-header">
+                                <h3>Algorithmic breakdown</h3>
+                                <a class="btn btn-sm btn-export" id="btn-export-leetcode" style="display:none;" href="#" target="_blank">Export PDF</a>
+                            </div>
+                            <div class="explanation-body markdown-content" id="leetcode-explanation-body">
+                                <div class="welcome-placeholder"><p>Paste a coding problem and click Solve. Mimir generates brute-force and optimized solutions and teaches them in detail here.</p></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ---- Settings tool ---- -->
+            <section class="view" id="view-settings">
+                <div class="tool-view-header"><h2>Settings</h2></div>
+                <div class="tool-view-body">
+                    <div class="settings-container">
+                        <div class="card settings-card">
+                            <h3>All projects</h3>
+                            <p class="section-description">Every project's ingestion status in one place. Manage books per project from that project's Files tab.</p>
+                            <div class="subjects-status-table-container">
+                                <table class="settings-table">
+                                    <thead><tr><th>Project</th><th>Status</th><th>Indexed Topics</th><th>Action</th></tr></thead>
+                                    <tbody id="ingest-status-tbody"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="card settings-card">
+                            <h3>System & models</h3>
+                            <div class="system-stats-grid">
+                                <div class="stat-item"><span class="stat-label">Explainer Model (GPU)</span><span class="stat-value" id="stat-explainer-model">qwen3:8b</span></div>
+                                <div class="stat-item"><span class="stat-label">Coding Engine (GPU)</span><span class="stat-value" id="stat-coder-model">qwen2.5-coder:7b</span></div>
+                                <div class="stat-item"><span class="stat-label">Embeddings Model</span><span class="stat-value" id="stat-embed-model">nomic-embed-text</span></div>
+                                <div class="stat-item"><span class="stat-label">VRAM Hardware Spec</span><span class="stat-value">RTX 4060 (8GB VRAM)</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- ============ New project modal ============ -->
+    <div class="modal-overlay" id="modal-new-project">
+        <div class="modal-box">
+            <h3>New project</h3>
+            <div class="modal-field">
+                <label for="new-project-name">Name</label>
+                <input type="text" id="new-project-name" placeholder="e.g. Distributed Systems" maxlength="80">
+            </div>
+            <div class="modal-field">
+                <label for="new-project-desc">Description (optional)</label>
+                <textarea id="new-project-desc" rows="2" placeholder="What this project is for"></textarea>
+            </div>
+            <p class="modal-error" id="new-project-error"></p>
+            <div class="modal-actions">
+                <button class="btn" id="btn-cancel-new-project">Cancel</button>
+                <button class="btn btn-primary" id="btn-create-project">Create project</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="/static/js/main.js"></script>
+</body>
+</html>

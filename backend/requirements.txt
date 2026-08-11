@@ -1,0 +1,13 @@
+fastapi
+uvicorn[standard]
+pydantic
+requests
+chromadb
+numpy
+scikit-learn
+opendataloader-pdf
+json5
+xhtml2pdf
+rich
+wordninja
+python-multipart

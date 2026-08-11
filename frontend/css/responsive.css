@@ -1,0 +1,8 @@
+/* ============================================================
+   Responsive
+   ============================================================ */
+@media (max-width: 900px) {
+    .sidebar { width: 220px; min-width: 220px; }
+    .topics-rail { width: 220px; min-width: 220px; }
+    .leetcode-grid { grid-template-columns: 1fr; }
+}

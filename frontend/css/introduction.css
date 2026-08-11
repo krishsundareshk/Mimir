@@ -1,0 +1,60 @@
+/* ============================================================
+   Introduction: a compiled summary of what this project's books
+   actually cover -- narrative paragraphs up top, then a small
+   number of themes grouping the checklist topics, each topic a
+   chip you click into the same chat/explain flow as everywhere
+   else.
+   ============================================================ */
+.intro-pane { flex: 1; overflow-y: auto; padding: 24px; display: flex; justify-content: center; }
+.intro-inner { width: 100%; max-width: 720px; display: flex; flex-direction: column; gap: 22px; }
+
+.intro-overview-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px;
+}
+.intro-overview-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+.intro-overview-head h3 { font-size: 15px; }
+.intro-overview-text { font-size: 14px; line-height: 1.65; color: var(--text-muted); }
+
+.intro-theme { display: flex; gap: 16px; }
+.intro-theme-marker { display: flex; flex-direction: column; align-items: center; flex-shrink: 0; width: 32px; }
+.intro-theme-num {
+    width: 30px; height: 30px; border-radius: 50%; background: var(--accent); color: var(--text-on-accent);
+    font-weight: 700; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.intro-theme-connector { flex: 1; width: 2px; background: var(--border-strong); margin: 4px 0; min-height: 24px; }
+
+.intro-theme-body { flex: 1; min-width: 0; padding-bottom: 22px; }
+.intro-theme-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 3px; }
+.intro-theme-head h4 { font-size: 15.5px; }
+.intro-theme-summary { font-size: 13.5px; color: var(--text-muted); line-height: 1.55; margin-top: 4px; }
+
+.intro-topics { display: flex; flex-direction: column; margin-top: 12px; }
+
+.intro-topic-node { display: flex; gap: 12px; }
+.intro-topic-line { display: flex; flex-direction: column; align-items: center; flex-shrink: 0; width: 18px; padding-top: 5px; }
+.intro-topic-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--border-strong); flex-shrink: 0; }
+.intro-topic-dot.done { background: var(--success); }
+.intro-topic-connector { flex: 1; width: 2px; background: var(--border-soft); margin-top: 4px; min-height: 10px; }
+
+.intro-topic-content { flex: 1; min-width: 0; padding-bottom: 12px; position: relative; }
+.intro-topic-btn {
+    display: inline-block; text-align: left; background: none; border: none; padding: 0;
+    font-size: 14px; font-weight: 600; color: var(--text-primary);
+}
+.intro-topic-btn:hover { color: var(--accent); }
+.intro-topic-btn.done { color: var(--text-faint); font-weight: 500; }
+.intro-start-badge {
+    display: inline-block; margin-left: 8px; font-size: 10.5px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.05em; color: var(--accent); background: var(--accent-tint); border-radius: 999px;
+    padding: 2px 8px; vertical-align: middle;
+}
+
+.intro-subtopics { display: flex; flex-direction: column; margin-top: 8px; }
+.intro-subtopic-row { display: flex; align-items: center; gap: 8px; }
+.intro-subtopic-connector { width: 14px; height: 2px; background: var(--border-soft); flex-shrink: 0; }
+.intro-subtopic-btn {
+    text-align: left; background: none; border: none; padding: 5px 0;
+    font-size: 13px; color: var(--text-muted); border-radius: 6px;
+}
+.intro-subtopic-btn:hover { color: var(--accent); }
+

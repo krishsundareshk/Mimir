@@ -1,0 +1,98 @@
+/* ============================================================
+   MIMIR -- Design System v2
+   ------------------------------------------------------------
+   A warm, paper-and-ink reading room: cream surfaces, a single
+   terracotta accent for what you act on, and a small radial
+   "progress ring" as the one signature motif -- it shows up
+   everywhere a project's checklist progress does (sidebar list,
+   welcome grid), standing in for "how much of this book have
+   you actually learned" at a glance.
+   ============================================================ */
+:root {
+    /* -- Surfaces: warm dark charcoal, Claude's dark mode -- */
+    --bg: #262624;
+    --bg-sidebar: #1E1D1B;
+    --surface: #30302D;
+    --surface-sunken: #1E1D1B;
+    --surface-hover: #3A3936;
+
+    /* -- Ink accent: terracotta, what you act on -- */
+    --accent: #D97757;
+    --accent-hover: #E28B6C;
+    --accent-tint: rgba(217, 119, 87, 0.16);
+    --accent-tint-strong: rgba(217, 119, 87, 0.30);
+
+    /* -- Sage: done / learned states -- */
+    --success: #8AA877;
+    --success-tint: rgba(138, 168, 119, 0.16);
+
+    /* -- Clay red: errors, sparingly -- */
+    --error: #D06A5D;
+    --error-tint: rgba(208, 106, 93, 0.16);
+
+    /* -- Text -- */
+    --text-primary: #F1EDE4;
+    --text-muted: #ABA495;
+    --text-faint: #78725F;
+    --text-on-accent: #2A1B12;
+
+    /* -- Borders -- */
+    --border: #3D3B36;
+    --border-soft: #343330;
+    --border-strong: #4C4A43;
+
+    /* Back-compat aliases so any un-migrated selector still resolves */
+    --void: var(--bg);
+    --surface-raised: var(--surface);
+    --gold: var(--accent);
+    --gold-bright: var(--accent-hover);
+    --gold-dim: var(--accent-tint);
+    --frost: var(--success);
+    --frost-dim: var(--success-tint);
+    --oxblood: var(--error);
+    --oxblood-dim: var(--error-tint);
+    --accent-purple: var(--accent);
+    --accent-cyan: var(--success);
+    --accent-magenta: var(--error);
+    --accent-blue: var(--success);
+    --accent-glow: var(--accent-tint);
+    --surface-glass: var(--surface);
+    --surface-glass-active: var(--surface-hover);
+    --surface-glass-card: var(--surface);
+    --border-color: var(--border);
+    --border-color-hover: var(--border-strong);
+    --bg-dark: var(--bg);
+    --bg-deep: var(--bg-sidebar);
+    --text-main: var(--text-primary);
+    --text-dim: var(--text-faint);
+    --color-success: var(--success);
+    --color-error: var(--error);
+    --color-warning: var(--accent);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--text-primary);
+    font-family: 'Manrope', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 { font-family: 'Fraunces', Georgia, serif; font-weight: 600; letter-spacing: -0.01em; }
+
+button { font-family: inherit; cursor: pointer; }
+input, textarea, select { font-family: inherit; }
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-faint); }
+
